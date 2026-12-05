@@ -1,0 +1,45 @@
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+secrets/
+
+# Private data and unpublished media
+private/
+private-assets/
+media-originals/
+subscriber-exports/
+analytics-exports/
+backups/
+*.sqlite
+*.sqlite3
+*.db
+
+# Dependencies and generated output
+node_modules/
+dist/
+build/
+.astro/
+.wrangler/
+.cache/
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
