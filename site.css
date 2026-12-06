@@ -296,3 +296,5 @@ html{scroll-padding-top:110px}
 .fallback-exhibition .subjects{touch-action:auto!important}
 @media(max-width:760px){.interests .interest-window .subjects{padding-inline:15vw}.interests .interest-window .spatial-art{flex-basis:70vw;width:70vw}.page-exhibition .art-face{min-height:clamp(200px,43svh,360px)}.page-exhibition .interests-content{padding-inline:6%}.page-exhibition .spatial-art svg{max-height:16svh}.page-exhibition .spatial-art h3{font-size:clamp(20px,6vw,30px)}}
 @media(prefers-reduced-motion:reduce){.fallback-exhibition .art-face{transform:none;opacity:1}}
+
+.reading-meta{font-size:13px;color:var(--muted)}.related-writing{margin-top:50px;padding-top:20px;border-top:1px solid currentColor}.related-writing h2{font-size:clamp(26px,4vw,36px)}.related-writing p{margin:12px 0}.photo-credit{font-size:12px;color:inherit;opacity:.85}.hero-portrait img,.about-photo img{object-position:50% 24%;filter:none}.hero-portrait img{background:#211916}@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation-duration:.18s}::view-transition-new(root){animation-duration:.22s}}

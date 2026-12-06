@@ -1,0 +1,32 @@
+{
+  "assets": [
+    {
+      "file": "assets/headshot.webp",
+      "subject": "Dulten Richard",
+      "date": "2026",
+      "credit": null,
+      "notes": "Existing published portrait; original creator and provenance require confirmation."
+    },
+    {
+      "file": "assets/suit.webp",
+      "subject": "Dulten Richard",
+      "date": "2026",
+      "credit": null,
+      "notes": "Existing formal portrait; publication permission and provenance require confirmation."
+    },
+    {
+      "file": "assets/bring-back-cadets.webp",
+      "subject": "Bring Back Cadets campaign artwork",
+      "date": "2026",
+      "credit": "Mia",
+      "notes": "Creator attribution supplied by Dulten; confirm preferred credit and publication rights."
+    },
+    {
+      "file": "assets/rugby.webp",
+      "subject": "School rugby",
+      "date": "2024",
+      "credit": null,
+      "notes": "Existing archive photograph; photographer and permissions require confirmation."
+    }
+  ]
+}
