@@ -1,1 +1,1 @@
-const {defineConfig}=require('@playwright/test');module.exports=defineConfig({testDir:'tests',webServer:{command:'python3 -m http.server 8080',url:'http://127.0.0.1:8080',reuseExistingServer:false},use:{baseURL:'http://127.0.0.1:8080'}});
+const {defineConfig}=require('@playwright/test');module.exports=defineConfig({testDir:'tests',webServer:{command:'python3 -m http.server 8080',url:'http://127.0.0.1:8080',reuseExistingServer:false},use:{screenshot:'only-on-failure',trace:'retain-on-failure',baseURL:'http://127.0.0.1:8080'}});
