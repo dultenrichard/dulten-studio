@@ -80,7 +80,7 @@
  section.style.setProperty('--exhibition-travel',travel+'px');schedule();
  }
  function go(i){i=clamp(i,0,cards.length-1);if(pinned)window.scrollTo({top:origin()+offsets[i],behavior:'instant'});else viewport.scrollTo({left:offsets[i],behavior:reduced.matches?'instant':'smooth'});schedule()}
- function restoreCard(){const slug=new URLSearchParams(location.search).get('interest');if(!slug||location.hash)return;history.scrollRestoration='manual';const i=cards.findIndex(card=>card.querySelector('.interest-card')?.getAttribute('href')==='interests/'+slug+'.html');if(i>=0)requestAnimationFrame(()=>go(i))}
+ function restoreCard(){const requested=new URLSearchParams(location.search).get('interest');const slug=({nature:'exploration',rugby:'body-mind'})[requested]||requested;if(!slug||location.hash)return;history.scrollRestoration='manual';const i=cards.findIndex(card=>card.querySelector('.interest-card')?.getAttribute('href')==='interests/'+slug+'.html');if(i>=0)requestAnimationFrame(()=>go(i))}
  rail.addEventListener('click',e=>{const link=e.target.closest('.interest-card');if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;const slug=link.getAttribute('href')?.match(/^interests\/([a-z-]+)\.html$/)?.[1];if(slug){history.scrollRestoration='manual';const params=new URLSearchParams(location.search);params.set('interest',slug);history.replaceState(history.state,'',location.pathname+'?'+params.toString())}});
  buttons.forEach(btn=>btn.addEventListener('click',()=>go(active+Number(btn.dataset.rail))));
  rail.addEventListener('focusin',e=>{const card=e.target.closest('.spatial-art');if(card){const i=cards.indexOf(card);if(i!==active)go(i)}});
