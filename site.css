@@ -337,3 +337,34 @@ button,input,select,textarea{font-family:var(--serif)}
 .perspective-feature a{color:#fff;text-underline-offset:4px}
 @media(max-width:760px){.interest-detail-lead{grid-template-columns:1fr;gap:22px}.interest-detail-art{min-height:170px;max-height:270px;max-width:100%}.interest-detail-art svg{max-width:170px}.page-exhibition .interest-open{padding-top:6px;font-size:12px}.page-exhibition .spatial-art .art-face{gap:8px}}
 @media(forced-colors:active){.subjects .spatial-art a.interest-card:focus-visible{outline:3px solid Highlight}}
+
+/* Studio editorial experiment: restrained material, stronger typography. */
+:root{--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--night:#101b1c}
+body{font-family:var(--sans);font-size:17px;line-height:1.7}
+button,input,select,textarea{font-family:var(--sans)}
+.site-header{border-bottom:1px solid #ffffff26}
+.site-nav{font-size:14px;gap:clamp(12px,2vw,28px)}
+.hero{background:#101b1c;color:#f5efe4}
+.hero h1{text-shadow:none;letter-spacing:-.045em}
+.hero-portrait{box-shadow:none;transform:none}
+.hero-note{font-family:var(--sans)}
+.intro{background:#f5efe4}
+.intro .about-photo{box-shadow:none;padding:0;background:transparent}
+.intro .about-photo:before{display:none}
+.goals-note{background:transparent;border-left:2px solid #801818;padding-block:8px}
+.interests{background:#101b1c!important}
+.subjects .spatial-art .art-face{background:var(--art-tone);box-shadow:none;border:1px solid #ffffff40}
+.interest-detail-art{background:var(--art-tone);border:0}
+.archive-feature{background:#182829}
+.home-years a{background:transparent;color:#f5efe4;border-bottom:1px solid #ffffff45;box-shadow:none;transform:none}
+.home-years a span{color:inherit}
+.experience-rail-page .year-panel{box-shadow:none}
+.writing-room,.library-page{background:#f5efe4}
+.bookcase.real-shelf{background:#29231f;box-shadow:none;border-bottom:12px solid #69482d}
+.bookcase .physical-book{background-image:none;box-shadow:inset 2px 0 #0003; border-radius:0}
+.letter-room{background:#801818}
+.envelope-link{filter:none;transform:none}
+.envelope-paper,.wax-seal{box-shadow:none}
+.contact,.site-footer{background:#101b1c}
+@media(max-width:760px){body{font-size:16px}.site-nav{background:#101b1c;color:#f5efe4}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
