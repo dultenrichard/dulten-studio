@@ -22,8 +22,11 @@
 @media(max-width:720px){.kit-lead{grid-template-columns:1fr}.kit-wrap h1{font-size:clamp(50px,15vw,78px)}.kit-portrait{max-width:270px}}
 @media print{body{background:#fff!important;color:#111!important;font:11pt/1.45 Georgia,serif!important}.kit-wrap{padding:0;max-width:none}.kit-nav,.kit-downloads,.kit-footer,.skip-link,.kit-print-hint{display:none!important}.kit-lead{grid-template-columns:minmax(0,1fr) minmax(0,130px);gap:20px;padding-bottom:15px}.kit-wrap h1{font-size:35pt}.kit-wrap h2{font-size:20pt}.kit-section{padding:14px 0}.kit-section h2,.kit-section h3{break-after:avoid}.kit-portrait{break-inside:avoid}.kit-portrait img{max-height:150px}.kit-wrap a{color:#111!important}.kit-note,.kit-updated,.kit-portrait figcaption{color:#444!important}.kit-section li{break-inside:avoid}}
 
-/* The standalone media kit has no script. Follow the system theme and keep link, eyebrow and button contrast. */
-@media(prefers-color-scheme:light){body:has(>.kit-wrap){--paper:#f5efe4;--ink:#101311;--muted:#414942;--accent:#801818;--line:#d7d1c7}body:has(>.kit-wrap) :focus-visible{outline-color:#801818}}
-@media(prefers-color-scheme:dark){body:has(>.kit-wrap){--line:#f5efe440}}
+/* Honor the shared appearance switch; system preference is the no-JavaScript fallback only. */
+:root[data-appearance=light] body:has(>.kit-wrap){--line:#d7d1c7}
+:root[data-appearance=light] body:has(>.kit-wrap) :focus-visible{outline-color:#801818}
+:root[data-appearance=dark] body:has(>.kit-wrap){--line:#f5efe440}
+@media(prefers-color-scheme:light){:root:not([data-appearance]) body:has(>.kit-wrap){--paper:#f5efe4;--ink:#101311;--muted:#414942;--accent:#801818;--line:#d7d1c7}:root:not([data-appearance]) body:has(>.kit-wrap) :focus-visible{outline-color:#801818}}
+@media(prefers-color-scheme:dark){:root:not([data-appearance]) body:has(>.kit-wrap){--line:#f5efe440}}
 
 @media print{.kit-eyebrow{color:#111!important}}
