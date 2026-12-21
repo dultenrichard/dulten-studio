@@ -4,16 +4,16 @@ Status: researched 2026-12-20. Nothing has been purchased, configured, or deploy
 
 ## Choose and register the domain
 
-- First choice: `dultenrichard.com` for an internationally recognizable personal brand; optionally reserve `dultenrichard.ca` as a Canadian counterpart and permanently redirect it to the chosen canonical domain.
+- Choose a memorable domain consistent with the public name and intended audience. An international primary extension and an optional Canadian counterpart may be useful; redirect any secondary domain to the chosen canonical domain. Keep the exact candidate names private until registration is secured.
 - Treat either name as a candidate, not an availability result: verify current registration/availability through an actual registrar at purchase time, using ICANN Lookup for .com and CIRA's WHOIS lookup for .ca as supplementary checks. Avoid premium-priced alternatives, extra hosting bundles, hyphens, and changing names purely to target keywords.
-- CIRA requires Canadian citizen and permanent resident individual registrants to have reached the age of majority in their province or territory. Ontario's age of majority is 18. Registrars can have their own minimum-age terms even for .com; for example, Rebel requires customers to be 18 or older. Wait until eligible and check current terms before registration.
+- CIRA requires Canadian citizen and permanent resident individual registrants to have reached the age of majority in their province or territory. Registrars may also have their own minimum-age terms. Check current eligibility and registrar terms before registration.
 - Compare annual renewal, taxes, currency, transfer, DNS management, privacy, and 2FA instead of first-year discounts. CIRA quotes a typical CAD $10–20/year for .ca. As one Canadian price benchmark, Astral Internet quotes CAD $19.95/year for .ca and $22.95/year for .com at registration and renewal (CAD $42.90 combined before applicable taxes). Actual checkout prices/availability may change.
 - Register in the owner's own eligible account; keep contact details accurate, confirm WHOIS/RDAP privacy, turn on MFA and auto-renew, enable registrar lock, and retain recovery codes securely outside the repository. Individual .ca registrations receive free public WHOIS privacy from CIRA. For .com, verify the chosen registrar's privacy policy.
 - Do not buy separate web hosting or TLS merely for this domain: public GitHub Pages can supply both the static site and HTTPS. Branded email is optional and is a separate configuration/cost.
 
 ## Production migration checklist — after approval only
 
-- [ ] Decide one canonical hostname, e.g. the apex `https://dultenrichard.com/` if registered. Inventory old production URLs, legacy paths, external assets/downloads, and intended destinations; keep existing path meanings.
+- [ ] Decide one canonical hostname, e.g. the approved apex hostname if registered. Inventory old production URLs, legacy paths, external assets/downloads, and intended destinations; keep existing path meanings.
 - [ ] Verify the domain in GitHub personal account Settings → Pages using the generated TXT record (normally `_github-pages-challenge-dultenrichard` under the chosen domain). Preserve this record and confirm verification.
 - [ ] In the **production** repository Settings → Pages, add the approved custom domain **before** pointing web DNS to GitHub. For branch-based publishing GitHub creates a CNAME file; preserve it during later deployment. For Actions-based publishing, Pages settings govern the domain.
 - [ ] At the DNS provider, configure the chosen apex and www. GitHub currently documents the following apex A targets:
