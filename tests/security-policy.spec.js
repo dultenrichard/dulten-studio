@@ -65,7 +65,7 @@ for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
     await verify('homepage interactions');
     await page.goto('/perspectives.html');
     await page.locator('#archive-query').fill('nothingness');
-    await expect(page.locator('#search-count')).toHaveText('1 results');
+    await expect(page.locator('#search-count')).toHaveText('1 result');
     await verify('archive search');
     await page.goto('/press.html');
     await page.locator('.photo-open').first().click();
