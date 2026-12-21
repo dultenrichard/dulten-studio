@@ -311,3 +311,29 @@ button,input,select,textarea{font-family:var(--serif)}
 [data-appearance=light] .press-page :focus-visible,
 .writing-room :focus-visible:not(.physical-book),.library-page :focus-visible:not(.physical-book){outline-color:#801818}
 @media(forced-colors:active){:focus-visible{outline:3px solid Highlight!important;outline-offset:4px}}
+
+/* Studio interest gallery: entire cards are accessible navigation links. */
+.subjects .spatial-art a.interest-card{margin:0;text-decoration:none;color:#f5efe4;cursor:pointer}
+.subjects .spatial-art a.interest-card:focus-visible{outline:3px solid #f5efe4;outline-offset:-6px}
+.subjects .spatial-art a.interest-card:hover .interest-open,.subjects .spatial-art a.interest-card:focus-visible .interest-open{text-decoration:underline;text-underline-offset:4px}
+.interest-open{font-size:13px;font-weight:600;letter-spacing:.04em;border-top:1px solid #e0c9ab66;padding:10px 0 0;color:#f5efe4}
+.interest-detail .interest-back{display:inline-flex;align-items:center;min-height:44px;margin-bottom:clamp(22px,4vw,48px)}
+.interest-detail-lead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(160px,.75fr);align-items:center;gap:clamp(24px,6vw,72px);margin-bottom:clamp(36px,7vw,80px)}
+.interest-detail-lead h1{font-size:clamp(40px,6.6vw,90px);line-height:1.06;overflow-wrap:anywhere;margin:0 0 24px}
+.interest-detail-art{display:grid;place-items:center;min-height:220px;aspect-ratio:1.15;background:linear-gradient(145deg,var(--art-tone),#211918);color:#e0c9ab;border:1px solid #ba9c8066}
+.interest-detail-art svg{width:65%;max-width:225px}
+.interest-detail-copy{max-width:720px}
+.interest-detail-copy p{line-height:1.8;max-width:65ch}
+.interest-detail-copy section{margin-top:42px}
+.interest-detail-copy h2{font-size:clamp(26px,4vw,42px)}
+.interest-detail-copy li{margin:10px 0}
+.interest-detail .interest-detail-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:60px;padding-block:24px;border-top:1px solid currentColor}
+.interest-detail-nav a{min-height:44px;display:inline-flex;align-items:center}
+.perspective-feature{background:#801818;color:#f5efe4;display:grid;place-items:center;text-align:center}
+.perspective-feature>div{max-width:720px;margin:auto}
+.perspective-feature h2{color:inherit;margin-bottom:18px}
+.perspective-feature p{max-width:54ch;margin:16px auto}
+.perspective-feature .perspective-lede{font-family:var(--serif);font-size:clamp(24px,4vw,42px);line-height:1.25}
+.perspective-feature a{color:#fff;text-underline-offset:4px}
+@media(max-width:760px){.interest-detail-lead{grid-template-columns:1fr;gap:22px}.interest-detail-art{min-height:170px;max-height:270px;max-width:100%}.interest-detail-art svg{max-width:170px}.page-exhibition .interest-open{padding-top:6px;font-size:12px}.page-exhibition .spatial-art .art-face{gap:8px}}
+@media(forced-colors:active){.subjects .spatial-art a.interest-card:focus-visible{outline:3px solid Highlight}}

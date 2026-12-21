@@ -74,13 +74,14 @@
  lastWidth=innerWidth;const probe=document.createElement('div');probe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;height:100svh;width:0';document.body.append(probe);stableHeight=probe.getBoundingClientRect().height||innerHeight;probe.remove();
  const headerStyle=header?getComputedStyle(header).position:'static';top=['sticky','fixed'].includes(headerStyle)?header.offsetHeight:0;
  pinned=!reduced.matches&&stableHeight-top>=360;section.classList.remove('scroll-exhibition','native-exhibition');section.classList.toggle('page-exhibition',pinned);section.classList.toggle('fallback-exhibition',!pinned);
- const hint=section.querySelector('.touch-hint');if(hint)hint.textContent=pinned?'Scroll down to explore all six interests':'Swipe horizontally or use the arrow controls to explore all six interests';
+ const hint=section.querySelector('.touch-hint');if(hint)hint.textContent=pinned?'Scroll down to explore my interests. Select a card to read more.':'Swipe horizontally or use the arrows. Select a card to read more.';
  section.style.setProperty('--exhibition-top',top+'px');section.style.setProperty('--exhibition-height',Math.max(0,stableHeight-top)+'px');
  rail.style.transform='none';offsets=cards.map(c=>c.offsetLeft-cards[0].offsetLeft);travel=offsets.at(-1)||0;step=offsets[1]||1;
  section.style.setProperty('--exhibition-travel',travel+'px');schedule();
  }
  function go(i){i=clamp(i,0,cards.length-1);if(pinned)window.scrollTo({top:origin()+offsets[i],behavior:'instant'});else viewport.scrollTo({left:offsets[i],behavior:reduced.matches?'instant':'smooth'});schedule()}
  buttons.forEach(btn=>btn.addEventListener('click',()=>go(active+Number(btn.dataset.rail))));
+ rail.addEventListener('focusin',e=>{const card=e.target.closest('.spatial-art');if(card){const i=cards.indexOf(card);if(i!==active)go(i)}});
  rail.addEventListener('keydown',e=>{if(e.target!==rail||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();go(e.key==='Home'?0:e.key==='End'?cards.length-1:active+(e.key==='ArrowRight'?1:-1))});
  viewport.addEventListener('scroll',()=>{if(!pinned)schedule()},{passive:true});
  window.addEventListener('scroll',()=>{if(pinned)schedule()},{passive:true});window.addEventListener('resize',()=>{if(innerWidth!==lastWidth)measure()},{passive:true});
