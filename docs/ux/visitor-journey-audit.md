@@ -19,8 +19,8 @@ Audit date: 2026-12-20. Scope: Studio preview, not the production site. The live
 | Reader/peer | Writing → Search for nothingness → essay → related reading | Live. Search narrowed to one result and essay opened. Editorial caveats and back links help. | Normalize navigation, fix singular/plural result wording; consider search entry points from relevant interest pages. |
 | Curious visitor | Interests → Next → Art & design → card detail → All interests | Live. Card opens and return restored second card. Next control, position indicator, clear detail and contextual prev/next links work. | Retain six themes and test all card destinations/selected-return state. Link to actual examples as they become available. |
 | Keyboard visitor | Carousel receives focus → End → last card → Tab to first card → Tab to second card | Live. Counter updated and cards focused within the viewport. Each card has an accessible name. | Preserve keyboard reveal behavior in pinned and horizontal fallback modes; verify small height/width changes and skip links. |
-| Shopper | Shop → external collection | Source. CTA points to Fourthwall. | Clarify transfer to external storefront and where purchase terms apply; no checkout in preview. |
-| Subscriber | Correspondence → essays | Source. Current preview does not enable subscriptions. | Keep honest wording; don't make an inert CTA imply an active mailing list. |
+| Shopper | Shop → external collection | Live landing page. CTA points to Fourthwall; it already identifies the external fulfillment provider. | The landing page is sparse; consider a real licensed product photograph or actual project image when available. No checkout in preview. |
+| Subscriber | Correspondence → essays | Live. Clearly states subscriptions are not open; Read the essays link navigated to Writing. | Keep honest wording and the functioning writing handoff. |
 
 ## Priorities
 
