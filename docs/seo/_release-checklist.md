@@ -62,3 +62,11 @@ Official references:
 - https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - https://developers.google.com/search/docs/fundamentals/gen-ai-controls
 - https://developers.openai.com/api/docs/bots
+
+## Production audit lessons — 2026-12-21
+
+Production source has indexable homepage metadata, an 11-URL sitemap and established Person/ProfilePage/WebSite identifiers, but live HTTP status and Google indexing were not verified. Preserve the stable public Person ID and verified independent references during migration. Compare existing sitemap URLs individually, including sponsor/mobile.html, sponsor/ and collection/, against the release route map; avoid losing valid inbound links. Do not treat source configuration as evidence of indexing.
+
+Before release, verify Search Console URL-prefix ownership, actual URL inspection results, Google-selected canonical, sitemap processing, and Bing indexing. Record live HTTP status, redirects, X-Robots-Tag, root robots.txt, rendered HTML, and mobile performance. Preserve verification files or tags. Establish a baseline for branded name searches and relevant opportunity queries; repeat after release. No fabricated ranking or indexing claims.
+
+The production portrait metadata asserts photographer and copyright ownership; confirm actual rights before carrying it into Studio or release. Audit all image schema, social previews, sitemap images and downloadable media. Preserve independent reporting as evidence, not as proof of causation or endorsement. The approved broader identity should be reflected consistently in visible copy, title, description, social metadata and Person description, without keyword stuffing. Review the newly expanded interest pages for distinct value and permissions before adding them to the release sitemap.
