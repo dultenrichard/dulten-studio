@@ -1,66 +1,64 @@
-# SEO / GEO / AI search — release preparation
+# Studio SEO, GEO and AI search — release preparation
 
-Audit of Studio main as of 2026-12-20. **This is a preparation document, not release authorization.** Studio remains a public demonstration with noindex on every HTML page. Never remove those directives from Studio, submit a Studio URL to indexing services, or copy the preview robots file into production.
+**This is not release authorization.** The public preview must keep `noindex,nofollow` on every HTML page. Do not submit preview pages to indexing services, publish a preview sitemap, or apply the launch procedure to Studio. Use a separately approved release artifact for production.
 
-## Verified baseline
+## Read-only route inventory
 
-- The 27 HTML files in the preview have noindex. All 12 recommended public pages have one matching preview canonical and Open Graph URL, a unique title, nonempty description, syntactically valid JSON-LD, and are not refresh redirects.
-- The front page targets the independent entrepreneur/speaker identity; the Work with Me page covers mentorship, early-career talent, casting, media, and research. Experience records and the press page give the audience concrete evidence and named sources.
-- Remaining metadata warnings: cadet-leadership.html and leadership-without-title.html both use "Essay by Dulten Richard."; leadership-without-title.html lacks og:image. Give each essay a unique summary based on its actual content; use a relevant approved image on the latter. Review social metadata consistency on all pages, especially social image host and alt text, not just the allowlist.
-- Studio feed.xml references Studio URLs and calls itself a demo. Rewrite these only in the separately approved production release artifact. Preview must keep the demo references.
-- Existing production repository has its own live sitemap, crawler preferences, verification file, and sponsor/ and collection/ routes. Preserve it unchanged until release authorization. In particular, never blindly replace production with the Studio folder; retirement or remapping of existing URLs requires a separate URL migration review.
-
-## Read-only tool
-
-From a Studio checkout:
+Run from a Studio checkout:
 
 ```sh
 python3 scripts/seo_release_check.py
+python3 scripts/seo_release_check.py --route-report
 python3 scripts/seo_release_check.py --draft-sitemap https://example.com/ > /tmp/sitemap-proposed.xml
 ```
 
-The tool checks the HTML sources and prints a **proposed** sitemap to stdout, using a deliberately explicit allowlist of 12 pages. It will fail on missing preview noindex, inconsistent preview canonical/OG URLs on candidate pages, malformed JSON-LD, duplicate titles, missing candidate descriptions, or a preview sitemap declaration. It rejects the Studio URL as a production sitemap base and never updates a file, connects to indexing services, or deploys anything. The example.com URL above is only a placeholder; obtain approval for the real canonical domain before choosing a real release base. No made-up lastmod, change frequency or priority values are emitted.
+The audit checks every source HTML route, including nested routes, for preview protection, JSON-LD syntax, metadata, stable entity references and static internal anchor reachability. Existing core content checks are required; broader staged metadata findings remain warnings for editorial review. The route report identifies classifications and inbound links from distinct nonredirect HTML pages. These are source checks, not a live crawl, Google indexing audit or ranking forecast.
 
-### Proposed search-facing URL map
+The draft sitemap is a deliberately limited allowlist of 12 proposed first-wave pages. It only prints to stdout, never modifies Studio or production, refuses the preview URL as a production base, and excludes redirects, utilities, media kit and interest pages until separately approved. The example.com URL above is a placeholder. No invented dates, priority or change-frequency hints are included.
 
-| Future page | User intent addressed | Evidence and content |
+### Route classification and search intent
+
+| Class | Routes | Release decision |
 | --- | --- | --- |
-| / | Dulten Richard; young Canadian entrepreneur and speaker | Consistent biography, first-person introduction, verified links |
-| experience.html | Young Canadian leader; youth leadership experience | Dated roles, awards, service, speaking engagements |
-| projects.html | Young entrepreneurship; public service initiatives | A Perspective and Bring Back Cadets |
-| opportunities.html | Mentor a young entrepreneur; hire emerging talent; casting calls | Specific collaboration invitations and contact methods |
-| press.html | News about Dulten Richard; biography; journalists and research | Dated coverage, source links, public biography |
-| speaking.html | Youth leadership speaker Canada | Specific talk topics and request process |
-| perspectives.html | Leadership and service essays by Dulten Richard | Writing collection |
-| cadet-leadership.html | Cadet leadership responsibility | First-person essay |
-| leadership-without-title.html | Leadership without a formal title | First-person essay |
-| bring-back-cadets-lessons.html | Lessons from youth advocacy | Campaign reflection linked to sourced coverage |
-| accessible-institutions.html | Youth access to institutions | First-person reflections |
-| nothingness.html | Research interests, philosophy and writing | Clearly labeled exploratory essay |
+| Proposed core | /, experience.html, projects.html, opportunities.html, perspectives.html, press.html, speaking.html, cadet-leadership.html, leadership-without-title.html, bring-back-cadets-lessons.html, accessible-institutions.html, nothingness.html | Initial sitemap proposal, subject to approval of the site and content |
+| Editorial review | media-kit/, interests/art.html, interests/body-mind.html, interests/exploration.html, interests/music.html, interests/nature.html, interests/philosophy.html, interests/politics.html, interests/rugby.html | Review source and permissions, distinct usefulness, page descriptions and inbound links before sitemap inclusion |
+| Utility | 404.html, legal.html, newsletter.html, shop.html | Separately assess whether the utility content should be indexed; 404 stays excluded |
+| Redirect aliases | 2019–2026.html, editorial.html, media.html, collection/ | Map legacy routes to the closest relevant destination; do not add all aliases as separate search results |
 
-Keep 404.html and true redirect/alias URLs out of a sitemap. The date aliases 2019–2026, editorial.html, media.html, and collection/index.html currently redirect. Do not add all aliases as separate search results. Newsletter, shop, and legal pages are deliberately excluded from the proposed first-wave sitemap pending editorial and product review; neither omission nor inclusion alone controls indexing. Existing sponsor and collection URLs need explicit decisions before changing them.
+For a personal, exploratory brand, preserve the broad home-page identity. Use purpose-built destinations rather than trying to make the homepage rank for every audience. The experience archive and opportunities page support employers and mentors; press, media kit and speaking support journalists, research and invitations; projects explain independent interests and work; writing and interest pages express original perspectives. A page should have an actual purpose, useful visible content and descriptive anchor links before it is a search candidate.
 
-## Release gate — not to be run until the user authorizes production
+Keep author identity consistent: one publicly used name, a stable Person identifier and website URL across ProfilePage, Article, author and about entities. Distinguish the preview page URL from the stable public identity. Use normal HTML navigation and direct links to useful destinations. Maintain distinct headings and metadata for overlapping topics instead of manufacturing near-duplicate pages. Revisit the sparse inbound-link destinations as the content develops.
 
-1. Decide the permanent canonical HTTPS origin (custom domain or current production origin). Establish DNS, HTTPS, account ownership, and redirect strategy; keep old URLs usable and map any moved or consolidated pages to the closest relevant destination. Retain existing Google verification files and avoid cross-domain conflicts.
-2. Freeze an approved Studio commit and create a separate release branch/artifact. Preserve the Studio preview and its noindex. Compare old production URLs, content, assets, feed, sitemap, and crawler rules against the release artifact. Validate migrated route and image availability. Do not blanket-redirect removed routes to the homepage. Where hosting cannot provide a real server redirect, use a well-defined fallback and a canonical target appropriate to that content.
-3. For approved substantive pages in the release artifact, remove preview noindex/nofollow and set each canonical and og:url to the permanent public URL. Keep genuinely private, unfinished, duplicate/redirect and 404 pages excluded from index candidates. Rewrite site-local schema URL fields, image references, relatedLink, author website, and feeds coherently; preserve real third-party citation URLs and social profiles. Choose one stable Person @id (e.g. permanent home URL + #person) and use it consistently.
-4. Preserve schema semantics: a ProfilePage with Person mainEntity, article types for authored essays, and real source/citation links for externally published press. Only add verifiable facts supported by visible text. Do not label an aspiration as an achievement, claim endorsement, fabricate publication dates, create false awards or credentials, or make self-authored copy look like independent reporting. Validate markup with Schema Markup Validator and relevant Rich Results Test; schema is not a ranking guarantee.
-5. Generate the draft sitemap from this tool, then verify each approved target returns HTTP 200, is the intended self-canonical indexable page, has HTTPS, and is not a redirect. Review any additional legacy routes the publication requires. Publish an absolute production sitemap only in the release artifact; fix feed URLs, demo labels, OG images and social sharing. Confirm one descriptive title and H1 for each canonical page.
-6. Robots rules should reflect the user's actual crawler preference. Existing production intentionally separates search discovery from training; preserve that preference unless the user changes it. OpenAI documents that OAI-SearchBot (search) and GPTBot (training) are independent. Google's generative-search eligibility depends on search indexing; do not assume that permitting training crawlers improves search placement. Robots.txt normally applies at the origin root, not arbitrary project subpaths: GitHub Pages project-level robots.txt may not govern crawlers at the host root. Confirm actual root policy before relying on it, and maintain page-level noindex for the preview.
-7. Run the existing local audit, JavaScript syntax check, expanded browser test set, accessibility/keyboard checks and Lighthouse audit. Verify HTTP results on a controlled review deployment that remains noindex. Independently test mobile, share previews, all calls to action, and the production assets. Require user approval to publish.
-8. After separately authorized release, verify robots.txt and sitemap on the real origin, submit the approved sitemap to Search Console and Bing Webmaster Tools, inspect canonical/indexing status, and request indexing of the priority public pages. This is a discovery nudge, not a guarantee of indexing or ranking.
+## Release gate — do not execute without explicit authorization
 
-## GEO / AI answer discoverability
+1. Choose the permanent canonical HTTPS origin and confirm DNS, HTTPS, ownership and redirection. Preserve existing production verification and crawler configuration. Freeze the approved Studio commit and prepare a separate, reversible release branch or artifact. Compare existing production routes to the proposed release, including old sponsor and collection routes. Avoid blindly overwriting the production folder or blanket-redirecting removed routes to the homepage.
+2. In the release artifact only, remove preview robots directives from approved public pages; keep (or separately protect) nonpublic, unfinished, duplicate and utility content as appropriate. Set each canonical and Open Graph URL to its permanent public URL, including trailing-slash directory routes. Update site-local schema fields, source/author URL references, media metadata, feeds, sitemap and internal links together; preserve genuine external citations and social links.
+3. Retain correct schema semantics: ProfilePage with Person mainEntity on a personal homepage, Article on essays, WebPage/CollectionPage on resource collections, and citations for third-party material. Add truthful, visible, confirmed information only. Do not create keyword lists, false dates, fabricated claims, synthetic proof or markup that differs from the visible page. Validate syntax and use applicable schema tools; structured data does not guarantee an enhanced search result.
+4. Review the proposed sitemap allowlist against the approved publishing set. Verify each listed final destination is HTTPS, HTTP 200, public, self-canonical, indexable and not a redirect; no anchors or duplicate URLs. Consider genuinely useful media kit and secondary pages at this stage. Do not infer public indexing permission solely from sitemap inclusion or exclusion. Use real updated dates if needed; do not manufacture them.
+5. Verify social sharing metadata (titles, descriptions, image URL, image alt and permissions), media coverage attribution, feed URLs, accessible navigation and all calls to action. Run source, browser, accessibility, layout and performance checks; preview deployments continue to require noindex,nofollow until explicit launch approval.
+6. Validate the *actual origin-root* robots.txt, not just the file present in the project repository. Address legacy route mapping and retain verified crawler policy. Compare final response headers and HTML on the release host. Request user approval before publishing.
+7. Only following separately approved production deployment, submit the approved sitemap to Search Console and Bing Webmaster Tools, check URL inspection/canonical/indexing signals, and request indexing of priority approved pages. Track indexing, discoverability, referral traffic and genuine enquiries. Indexing, ranking, rich search results and AI citations remain non-guaranteed.
 
-Use consistent, visible names, dates, organization names, roles, attribution, links to independent sources, and clear summaries that answer genuine visitor questions. Make each page usable without JavaScript-generated core content. Keep the public name "Dulten Richard"; avoid exposing personal information or suggesting unearned notability. Prefer source-backed profiles, original writing, and accessible internal navigation to keyword stuffing, hidden AI-targeted copy, speculative biographies, or fake press. A dedicated AI optimization file or prompt manipulation is not required to make content indexable. Review consent before adding personal media or publishing a headshot.
+## Origin-root robots and preview protection
 
-Measure brand-name search impressions, non-brand intent impressions (mentorship, entrepreneurship, public speaking, acting), discovery from referrals, engagement with press and opportunities, and genuine enquiries. Monitor both branded and relevant non-branded queries over time after launch. AI engine citations and knowledge panels cannot be guaranteed and should not be reported as achieved until independently observed.
+The Robots Exclusion Protocol checks the top-level robots.txt for an origin (scheme/host/port); the project-level files at /dulten-studio/robots.txt or /dultenrichard/robots.txt are not an independent origin-root policy. A custom domain with these pages at its root may have a different effective policy. Never assume that a repository robots.txt is the active policy on a shared GitHub Pages host. Verify the actual root URL after launch authorization, before relying on its directives.
+
+Maintain Studio page-level noindex,nofollow. Do not block search-engine crawl access in a way that prevents the crawler from seeing the noindex directive. Robots directives are not privacy or access control: public HTML, TXT downloads, images, code, and rendered documentation may be accessed or indexed separately depending on the host/crawler. The HTML audit cannot certify that every non-HTML asset or generated document is excluded from search. Do not deploy private content; confirm appropriate access control or supported HTTP headers where exclusion is necessary.
+
+Preserve existing search-vs-training preferences unless the owner chooses otherwise. OpenAI documents that OAI-SearchBot controls search discovery separately from GPTBot training. Google's generative search uses its core search index and related controls. Consider search visibility and training separately, never assume indiscriminately allowing bots improves discoverability.
+
+## Generative discoverability and content quality
+
+Create helpful, specific, original and accessible content grounded in supported facts and genuine references. Keep people, organizations, dates and roles consistent with visible text and maintain the distinction between original writing and independent reporting. Do not add unsupported claims, made-up dates, hidden AI-directed copy or artificial authority signals. Clear page-purpose, crawlable internal navigation, a stable identity and credible first-party information are useful across conventional and AI-assisted search. Do not create extra machine-targeted files solely because a vendor claims they are required.
+
+Monitor branded queries and realistic opportunity-intent queries over time following launch, source/referral traffic, relevant impressions, and contact actions. Do not claim evidence of public search visibility, AI citations or knowledge-panel eligibility until independently observed.
 
 Official references:
-- Google Search Central — block index with noindex: https://developers.google.com/search/docs/crawling-indexing/block-indexing
-- Google Search Central — sitemap construction: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
-- Google Search Central — profile page structured data: https://developers.google.com/search/docs/appearance/structured-data/profile-page
-- Google Search Central — optimizing for generative AI features: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
-- Google Search Central — generative AI controls: https://developers.google.com/search/docs/fundamentals/gen-ai-controls
-- OpenAI crawler documentation: https://developers.openai.com/api/docs/bots
+- https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec
+- https://developers.google.com/search/docs/crawling-indexing/block-indexing
+- https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- https://developers.google.com/search/docs/appearance/structured-data/profile-page
+- https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- https://developers.google.com/search/docs/fundamentals/gen-ai-controls
+- https://developers.openai.com/api/docs/bots
