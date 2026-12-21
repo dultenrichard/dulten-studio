@@ -114,14 +114,14 @@ for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
       await expect(page).toHaveURL(new RegExp('/interests/'+slugs[i]+'\\.html$'));
       await expect(page.locator('main h1')).toBeVisible();
       await expect(page.getByRole('heading',{name:'What I explore'})).toBeVisible();
-      await expect(page.getByRole('link',{name:'All interests'})).toHaveAttribute('href','../index.html?interest='+slugs[i]+'#interests');
+      await expect(page.getByRole('link',{name:'All interests'})).toHaveAttribute('href','../index.html?interest='+slugs[i]);
     }
     await page.goto('/index.html#interests');
     await page.locator('.interest-card').first().click();
     await expect(page).toHaveURL(/\/interests\/music\.html$/);
     await page.getByRole('link',{name:'All interests'}).click();
     await expect(page.locator('.interest-counter')).toHaveText('1 of 8');
-    await page.goto('/index.html?interest=art#interests');
+    await page.goto('/index.html?interest=art');
     await expect(page.locator('.interest-counter')).toHaveText('2 of 8');
   });
 }
