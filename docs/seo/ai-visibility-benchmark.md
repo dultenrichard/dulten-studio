@@ -58,3 +58,20 @@ Reference documentation:
 - https://developers.google.com/search/docs/appearance/site-names
 - https://developers.google.com/search/docs/appearance/structured-data/profile-page
 - https://developers.openai.com/api/docs/bots
+
+## Non-branded discovery baseline — December 22, 2026
+
+A public-web search sample of 23 opportunity and identity searches (17 primary queries and six alternate queries) was taken before the Studio v1 release. The searches did not use Dulten's name. Broad searches for Canadian students, emerging entrepreneurs, young leaders, local creators and people to collaborate with did not surface a verified relevant result in the returned sample. The narrow query `Brockville young leader cadet funding campaign` surfaced independent Brockville Daily coverage involving Dulten. This is a limited search sample, not an exhaustive assessment of Google rankings, search volume or all engines and locations.
+
+The separately observed exact-name Google test surfaced the personal site; prior naming variants and older positioning remain present in search results. Non-branded discovery is the larger opportunity, especially where existing experience and third-party coverage establish relevance.
+
+Recheck these realistic query themes after an approved release:
+
+| Audience | Representative queries |
+| --- | --- |
+| Journalists and event organizers | Brockville student leadership speaker; Ontario student community service interview; Brockville cadet funding campaign |
+| Mentors and employers | Eastern Ontario emerging entrepreneur; student leadership and entrepreneurship Brockville; Canadian student creative projects |
+| Creators and collaborators | Brockville independent creator; Canadian student writing and visual storytelling; Eastern Ontario creative collaboration |
+| Broader discovery | Canadian student leader; young entrepreneur Canada; emerging Canadian creator |
+
+Start with local and topic-specific long-tail searches, then compare regional and national visibility. Record actual result URL, result type, date, query, engine, locale and personalization state where known. Only treat genuine impressions, clicks, relevant referrals and enquiries as measurable outcomes. Keep any future British Columbia positioning separate from current experience and location; do not imply established local activity there. Do not use age, school, precise location, private details, unverified credentials or keyword-only landing pages to manufacture relevance. The upgraded Studio pages remain a noindex preview until the owner approves a separate production deployment.

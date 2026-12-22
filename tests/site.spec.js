@@ -41,7 +41,7 @@ for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
     expect(await page.locator('.op-lead img').evaluate(img=>img.decode().then(()=>img.naturalWidth))).toBeGreaterThan(0);
 
     const jump = page.getByRole('navigation',{name:'Opportunities'});
-    const sections = {Mentorship:'business',Hiring:'talent',Acting:'casting',Media:'media',Research:'research'};
+    const sections = {Mentorship:'business',Hiring:'talent',Acting:'casting',Media:'media',Research:'research','Creative work':'collaboration'};
     await expect(jump.getByRole('link')).toHaveCount(Object.keys(sections).length);
     for (const [label,id] of Object.entries(sections)) {
       await jump.getByRole('link',{name:label,exact:true}).click();
@@ -50,7 +50,7 @@ for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
     }
 
     const bookingLinks=page.locator('main a[href^="https://calendar.app.google/"]');
-    await expect(bookingLinks).toHaveCount(6);
+    await expect(bookingLinks).toHaveCount(7);
     for(const link of await bookingLinks.all()){
       await expect(link).toHaveAttribute('href','https://calendar.app.google/jscmE9PRqS9JRTWR7');
     }

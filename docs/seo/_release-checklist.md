@@ -76,3 +76,7 @@ The production portrait metadata asserts photographer and copyright ownership; c
 See [Search and AI visibility benchmark](ai-visibility-benchmark.md) for the owner-observed India search, query matrix, evidence requirements and production launch follow-through. The result showed discoverability for the short name, but the AI Overview addressed a different meaning of the word. Treat these as separate success measures.
 
 The stronger identity and source regression gate is `python3 scripts/ai_discovery_check.py`, now included in Studio CI. Verify it before release together with existing audits. This checks the source of proposed content; it cannot establish live search rankings or citations. All Studio pages remain noindex,nofollow.
+
+## Studio v1 promotion
+
+Use the [Studio v1 promotion plan](../release/studio-v1-release.md) for the production migration, route preservation, rollback and subsequent Studio development. See the updated [non-branded discovery baseline](ai-visibility-benchmark.md#non-branded-discovery-baseline--december-22-2026) for follow-up measurement. The preview must remain noindex; no production promotion is authorized by this documentation.

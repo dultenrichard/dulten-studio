@@ -120,6 +120,24 @@ def check(root):
         for fact in ("Canadian student", "entrepreneur", "Bring Back Cadets", "2026"):
             expect(fact in text, f"Home: key visible identity detail missing: {fact}")
         expect("press.html#biography" in home.links, "Home: biography link missing")
+        for identity_link in ("https://www.youtube.com/@DultenRichard", "https://dult3n.link/"):
+            expect(identity_link in home_same_as and identity_link in home.links,
+                   f"Home: verified public identity link missing: {identity_link}")
+        for destination in ("opportunities.html#business", "speaking.html", "opportunities.html#collaboration"):
+            expect(destination in home.links, f"Home: missing discovery journey: {destination}")
+
+    if "projects.html" in docs:
+        project = docs["projects.html"]
+        for destination in ("perspectives.html", "https://www.youtube.com/@DultenRichard",
+                            "opportunities.html#business", "opportunities.html#collaboration"):
+            expect(destination in project.links, f"Projects: missing evidence or collaboration link: {destination}")
+    if "opportunities.html" in docs and docs["opportunities.html"].schemas:
+        opp = docs["opportunities.html"]
+        expect("#collaboration" in opp.links and "projects.html#creative" in opp.links,
+               "Opportunities: creative collaboration needs a visible path to real projects")
+        entries = opp.schemas[0].get("mainEntity", {}).get("itemListElement", [])
+        expect(any(e.get("url") == PREVIEW + "opportunities.html#collaboration" for e in entries),
+               "Opportunities: collaboration anchor missing from page structure")
 
     if "press.html" in docs and docs["press.html"].schemas:
         press = docs["press.html"]
