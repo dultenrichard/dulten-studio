@@ -68,10 +68,22 @@ for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
     await expect(page.locator('#search-count')).toHaveText('1 result');
     await verify('archive search');
     await page.goto('/press.html');
-    await page.locator('.photo-open').first().click();
-    await expect(page.locator('dialog')).toBeVisible();
+    // Press portraits are intentionally withheld until their rights are confirmed.
+    await expect(page.locator('.record-photo figcaption')).toHaveText('Portrait withheld pending confirmation of publication rights.');
+    await expect(page.locator('.record-photo img, .photo-open')).toHaveCount(0);
+    await verify('press portrait permissions');
+
+    // Exercise the image viewer on the credited campaign artwork, not the withheld portrait.
+    await page.goto('/experience.html#year-2026');
+    const opener = page.locator('#year-2026 .record-photo .photo-open');
+    await expect(opener).toHaveCount(1);
+    await opener.click();
+    const viewer = page.getByRole('dialog', {name:'Photograph viewer'});
+    await expect(viewer).toBeVisible();
+    await expect(viewer.locator('img')).toHaveAttribute('alt', 'Bring Back Cadets independent campaign artwork');
     await page.keyboard.press('Escape');
-    await expect(page.locator('dialog')).not.toBeVisible();
+    await expect(viewer).not.toBeVisible();
+    await expect(opener).toBeFocused();
     await verify('image dialog');
     await page.goto('/opportunities.html');
     let observed = false;
