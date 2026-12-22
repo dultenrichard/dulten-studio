@@ -368,3 +368,5 @@ button,input,select,textarea{font-family:var(--sans)}
 .contact,.site-footer{background:#101b1c}
 @media(max-width:760px){body{font-size:16px}.site-nav{background:#101b1c;color:#f5efe4}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+.site-footer [data-copyright-year]{margin:0;}

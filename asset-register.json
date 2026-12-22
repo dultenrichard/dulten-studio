@@ -4,29 +4,65 @@
       "file": "assets/headshot.webp",
       "subject": "Dulten Richard",
       "date": "2026",
-      "credit": null,
-      "notes": "Existing published portrait; original creator and provenance require confirmation."
+      "credit": "Photograph by Dulten Richard",
+      "notes": "Individual permissions only; no blanket public licence. No model or property releases are implied.",
+      "creator": "Dulten Richard",
+      "copyright_owner": "Dulten Richard",
+      "license": "https://dultenrichard.github.io/dultenrichard/legal.html#image-licensing",
+      "acquireLicensePage": "https://dultenrichard.github.io/dultenrichard/legal.html#image-permissions",
+      "licensor": "Dulten Richard",
+      "rights_confirmed_on": "2026-12-22",
+      "rights_basis": "Owner confirmation",
+      "copyright_notice": "© Dulten Richard. All rights reserved.",
+      "webp_git_blob_sha": "61f4b5c9650f2545adc8df085b104e0e50a15d19"
     },
     {
       "file": "assets/suit.webp",
       "subject": "Dulten Richard",
       "date": "2026",
-      "credit": null,
-      "notes": "Existing formal portrait; publication permission and provenance require confirmation."
+      "credit": "Photograph by Dulten Richard",
+      "notes": "Individual permissions only; no blanket public licence. No model or property releases are implied.",
+      "creator": "Dulten Richard",
+      "copyright_owner": "Dulten Richard",
+      "license": "https://dultenrichard.github.io/dultenrichard/legal.html#image-licensing",
+      "acquireLicensePage": "https://dultenrichard.github.io/dultenrichard/legal.html#image-permissions",
+      "licensor": "Dulten Richard",
+      "rights_confirmed_on": "2026-12-22",
+      "rights_basis": "Owner confirmation",
+      "copyright_notice": "© Dulten Richard. All rights reserved.",
+      "webp_git_blob_sha": "5e92c368567348acbd3210e9e72ee2c8e61fc05a"
     },
     {
       "file": "assets/bring-back-cadets.webp",
       "subject": "Bring Back Cadets campaign artwork",
       "date": "2026",
-      "credit": "Mia",
-      "notes": "Creator attribution supplied by Dulten; confirm preferred credit and publication rights."
+      "credit": "Artwork by Mia",
+      "notes": "Individual permissions only; no blanket public licence. No model or property releases are implied.",
+      "creator": "Mia",
+      "copyright_owner": null,
+      "license": "https://dultenrichard.github.io/dultenrichard/legal.html#image-licensing",
+      "acquireLicensePage": "https://dultenrichard.github.io/dultenrichard/legal.html#image-permissions",
+      "licensor": "Dulten Richard",
+      "rights_confirmed_on": "2026-12-22",
+      "rights_basis": "Creator credit and licensing authorization confirmed by site owner",
+      "copyright_notice": null,
+      "webp_git_blob_sha": "52ac82a91d6cd4a3093c91f851c5202a7cb39fb4"
     },
     {
       "file": "assets/rugby.webp",
       "subject": "School rugby",
       "date": "2024",
-      "credit": null,
-      "notes": "Existing archive photograph; photographer and permissions require confirmation."
+      "credit": "Photograph by Dulten Richard",
+      "notes": "Individual permissions only; no blanket public licence. No model or property releases are implied.",
+      "creator": "Dulten Richard",
+      "copyright_owner": "Dulten Richard",
+      "license": "https://dultenrichard.github.io/dultenrichard/legal.html#image-licensing",
+      "acquireLicensePage": "https://dultenrichard.github.io/dultenrichard/legal.html#image-permissions",
+      "licensor": "Dulten Richard",
+      "rights_confirmed_on": "2026-12-22",
+      "rights_basis": "Owner confirmation",
+      "copyright_notice": "© Dulten Richard. All rights reserved.",
+      "webp_git_blob_sha": "d69acf11ee7434a9f120419ae92eeb1d8ea36e10"
     }
   ]
 }

@@ -8,7 +8,7 @@ test('archive keyword search, portrait permissions and image dialog',async({page
   await expect(page.locator('#search-count')).toHaveText('1 result');
   await expect(page.locator('#search-results li:visible')).toHaveCount(1);
   await page.goto('/press.html');
-  await expect(page.locator('.record-photo figcaption')).toHaveText('Portrait withheld pending confirmation of publication rights.');
+  await expect(page.locator('.record-photo figcaption')).toHaveText('Portrait downloads available by individual permission request.');
   await expect(page.locator('.record-photo img, .photo-open')).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Media licensing'})).toHaveAttribute('href','legal.html#creative-rights');
   // Use the credited campaign artwork to test the working image viewer.
@@ -91,8 +91,8 @@ test('media kit provides accessible resources and working downloads', async ({pa
     await expect(page.locator('#'+id+' h2')).toBeVisible();
   }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/\bnoindex\b/);
-  // Media portraits must remain withheld until publication rights are confirmed.
-  await expect(page.locator('.kit-lead .record-photo figcaption')).toHaveText('Portrait withheld pending confirmation of publication rights.');
+  // Media portrait downloads require an individual permission request.
+  await expect(page.locator('.kit-lead .record-photo figcaption')).toHaveText('Portrait downloads available by individual permission request.');
   await expect(page.locator('.kit-lead img, a[download][href$=".webp"], a[download][href$=".jpg"], a[download][href$=".png"]')).toHaveCount(0);
   await expect(page.getByRole('link',{name:'Read the media licensing policy'})).toHaveAttribute('href','../legal.html#creative-rights');
 
@@ -162,4 +162,13 @@ test('grouped interests keep the detailed nature and rugby pages',async({page})=
   await expect(page.locator('h1')).toHaveText('Rugby');
   await page.getByRole('link',{name:'All interests'}).click();
   await expect(page.locator('.interest-counter')).toHaveText('6 of 6');
+});
+
+// Copyright range rolls forward without changing original publication dates.
+test('copyright range automatically rolls into 2027', async ({page}) => {
+  await page.clock.setFixedTime(new Date('2027-01-02T12:00:00Z'));
+  for(const route of ['index.html','legal.html','media-kit/index.html','interests/art.html']){
+    await page.goto('/'+route);
+    await expect(page.locator('[data-copyright-year]')).toHaveText('2026–2027');
+  }
 });

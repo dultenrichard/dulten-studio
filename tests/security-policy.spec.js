@@ -68,8 +68,8 @@ for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
     await expect(page.locator('#search-count')).toHaveText('1 result');
     await verify('archive search');
     await page.goto('/press.html');
-    // Press portraits are intentionally withheld until their rights are confirmed.
-    await expect(page.locator('.record-photo figcaption')).toHaveText('Portrait withheld pending confirmation of publication rights.');
+    // Press portrait downloads are intentionally available by individual permission request only.
+    await expect(page.locator('.record-photo figcaption')).toHaveText('Portrait downloads available by individual permission request.');
     await expect(page.locator('.record-photo img, .photo-open')).toHaveCount(0);
     await verify('press portrait permissions');
 
