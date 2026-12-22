@@ -70,3 +70,9 @@ Production source has indexable homepage metadata, an 11-URL sitemap and establi
 Before release, verify Search Console URL-prefix ownership, actual URL inspection results, Google-selected canonical, sitemap processing, and Bing indexing. Record live HTTP status, redirects, X-Robots-Tag, root robots.txt, rendered HTML, and mobile performance. Preserve verification files or tags. Establish a baseline for branded name searches and relevant opportunity queries; repeat after release. No fabricated ranking or indexing claims.
 
 The production portrait metadata asserts photographer and copyright ownership; confirm actual rights before carrying it into Studio or release. Audit all image schema, social previews, sitemap images and downloadable media. Preserve independent reporting as evidence, not as proof of causation or endorsement. The approved broader identity should be reflected consistently in visible copy, title, description, social metadata and Person description, without keyword stuffing. Review the newly expanded interest pages for distinct value and permissions before adding them to the release sitemap.
+
+## International search and AI benchmark — December 21, 2026
+
+See [Search and AI visibility benchmark](ai-visibility-benchmark.md) for the owner-observed India search, query matrix, evidence requirements and production launch follow-through. The result showed discoverability for the short name, but the AI Overview addressed a different meaning of the word. Treat these as separate success measures.
+
+The stronger identity and source regression gate is `python3 scripts/ai_discovery_check.py`, now included in Studio CI. Verify it before release together with existing audits. This checks the source of proposed content; it cannot establish live search rankings or citations. All Studio pages remain noindex,nofollow.

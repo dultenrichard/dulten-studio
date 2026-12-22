@@ -44,3 +44,9 @@ Optional: add all four IPv6 AAAA targets from GitHub's current official document
 - [Astral Internet domain pricing](https://www.astralinternet.com/en/domain-name/) and [Rebel terms, section 16.5](https://www.rebel.com/en/legal/terms-conditions)
 - GitHub [domain verification](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) and [custom domain configuration](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 - Google Search Central [site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+
+## Search site-name limitation — December 21, 2026
+
+Google's site-name feature recognizes domain and subdomain roots, not project subdirectories such as `/dultenrichard/`. The observed India search displayed a GitHub Pages label even though the production result itself named Dulten Richard. Keep the prepared WebSite and Open Graph identity metadata, but prioritize a dedicated approved root site for stronger site-name eligibility. If moving origins, use the existing migration procedures above and verify actual search appearance after recrawling. Google selects the displayed name automatically: a custom domain and correct metadata are not a guarantee.
+
+Official reference: https://developers.google.com/search/docs/appearance/site-names

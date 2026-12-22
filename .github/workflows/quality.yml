@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/audit.py
       - run: python3 scripts/seo_release_check.py
+      - run: python3 scripts/ai_discovery_check.py
       - run: python3 scripts/analytics_preview_guard.py --self-test
       - run: python3 scripts/analytics_preview_guard.py
       - run: node --check site.js
