@@ -2,7 +2,29 @@ const {test,expect}=require('@playwright/test');for(const viewport of [{width:39
 
 test('mobile scroll progresses through every interest and reverses',async({browser})=>{const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const page=await context.newPage();await page.goto('/index.html');await page.evaluate(()=>document.fonts.ready);const section=page.locator('#interests');await expect(section).toHaveClass(/page-exhibition/);for(const i of [0,1,2,3,4,5,3,0]){await page.evaluate(i=>{const s=document.querySelector('#interests'),c=[...s.querySelectorAll('.spatial-art')],top=parseFloat(s.style.getPropertyValue('--exhibition-top'))||0;window.scrollTo({top:s.getBoundingClientRect().top+scrollY-top+c[i].offsetLeft-c[0].offsetLeft,behavior:'instant'})},i);await expect(page.locator('.interest-counter')).toHaveText((i+1)+' of 6')}await context.close()});
 
-test('archive keyword search and image dialog',async({page})=>{await page.goto('/perspectives.html');await page.locator('#archive-query').fill('nothingness');await expect(page.locator('#search-count')).toHaveText('1 result');await expect(page.locator('#search-results li:visible')).toHaveCount(1);await page.goto('/press.html');await page.locator('.photo-open').first().click();await expect(page.locator('dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('dialog')).not.toBeVisible()});
+test('archive keyword search, portrait permissions and image dialog',async({page})=>{
+  await page.goto('/perspectives.html');
+  await page.locator('#archive-query').fill('nothingness');
+  await expect(page.locator('#search-count')).toHaveText('1 result');
+  await expect(page.locator('#search-results li:visible')).toHaveCount(1);
+  await page.goto('/press.html');
+  await expect(page.locator('.record-photo figcaption')).toHaveText('Portrait withheld pending confirmation of publication rights.');
+  await expect(page.locator('.record-photo img, .photo-open')).toHaveCount(0);
+  await expect(page.getByRole('link',{name:'Media licensing'})).toHaveAttribute('href','legal.html#creative-rights');
+  // Use the credited campaign artwork to test the working image viewer.
+  await page.goto('/experience.html#year-2026');
+  const opener=page.locator('#year-2026 .record-photo .photo-open');
+  await expect(opener).toHaveCount(1);
+  await opener.click();
+  const viewer=page.getByRole('dialog',{name:'Photograph viewer'});
+  await expect(viewer).toBeVisible();
+  const photo=viewer.locator('img');
+  await expect(photo).toHaveAttribute('alt','Bring Back Cadets independent campaign artwork');
+  expect(await photo.evaluate(img=>img.decode().then(()=>img.naturalWidth))).toBeGreaterThan(0);
+  await page.keyboard.press('Escape');
+  await expect(viewer).not.toBeVisible();
+  await expect(opener).toBeFocused();
+});
 
 
 // Exercise the new conversion paths at both desktop and mobile sizes.
@@ -69,9 +91,10 @@ test('media kit provides accessible resources and working downloads', async ({pa
     await expect(page.locator('#'+id+' h2')).toBeVisible();
   }
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content',/\bnoindex\b/);
-  const portrait=page.locator('.kit-portrait img');
-  await expect(portrait).toHaveAttribute('alt',/Dulten Richard/);
-  expect(await portrait.evaluate(img=>img.decode().then(()=>img.naturalWidth))).toBeGreaterThan(0);
+  // Media portraits must remain withheld until publication rights are confirmed.
+  await expect(page.locator('.kit-lead .record-photo figcaption')).toHaveText('Portrait withheld pending confirmation of publication rights.');
+  await expect(page.locator('.kit-lead img, a[download][href$=".webp"], a[download][href$=".jpg"], a[download][href$=".png"]')).toHaveCount(0);
+  await expect(page.getByRole('link',{name:'Read the media licensing policy'})).toHaveAttribute('href','../legal.html#creative-rights');
 
   const downloads=page.locator('a[download]');
   await expect(downloads).toHaveCount(4);
